@@ -1,0 +1,52 @@
+{% extends "index.html" %} {% block title %}Profile{% endblock %} {% block
+content %}
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <div class="card glass p-4 fade-up">
+      <div class="text-center mb-3">
+        <i class="bi bi-person-circle display-3 text-primary"></i>
+        <h3>{{ person.name }}</h3>
+        <div>
+          {{ person.email }} · {{ 'Employer' if person.role == 'employer' else
+          'Job Seeker' }}
+        </div>
+      </div>
+      {% set fields = [('headline','Headline / Designation'), ('phone','Phone'),
+      ('location','Location'), ('skills','Skills'), ('experience','Experience'),
+      ('education','Education'), ('bio','About')] %} {% if editable %}
+      <form method="post">
+        <input type="hidden" name="csrf" value="{{ csrf_token }}" />
+        <label class="form-label">Name</label>
+        <input
+          class="form-control mb-3"
+          name="name"
+          value="{{ person.name }}"
+          required
+        />
+        {% for key, label in fields %}
+        <label class="form-label">{{ label }}</label>
+        {% if key in ['experience','education','bio'] %}
+        <textarea class="form-control mb-3" name="{{ key }}">
+{{ person[key] }}</textarea
+        >
+        {% else %}
+        <input
+          class="form-control mb-3"
+          name="{{ key }}"
+          value="{{ person[key] }}"
+        />
+        {% endif %} {% endfor %}
+        <button class="btn btn-primary">Save Profile</button>
+      </form>
+      {% else %}
+      <dl class="row">
+        {% for key, label in fields %}
+        <dt class="col-sm-4">{{ label }}</dt>
+        <dd class="col-sm-8">{{ person[key] or 'Not provided' }}</dd>
+        {% endfor %}
+      </dl>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

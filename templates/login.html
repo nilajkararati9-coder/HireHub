@@ -1,0 +1,29 @@
+{% extends "index.html" %} {% block title %}Login{% endblock %} {% block content
+%}
+<div class="row justify-content-center">
+  <div class="col-md-5">
+    <form method="post" class="card glass p-4 fade-up">
+      <h3 class="mb-3 text-center"><i class="bi bi-person-lock"></i> Login</h3>
+      <input type="hidden" name="csrf" value="{{ csrf_token }}" />
+      <input
+        class="form-control mb-3"
+        type="email"
+        name="email"
+        placeholder="Email"
+        required
+      />
+      <input
+        class="form-control mb-3"
+        type="password"
+        name="password"
+        placeholder="Password"
+        required
+      />
+      <button class="btn btn-primary w-100">Sign In</button>
+      <p class="text-center mt-3 mb-0">
+        New here? <a href="{{ url_for('register') }}">Register</a>
+      </p>
+    </form>
+  </div>
+</div>
+{% endblock %}

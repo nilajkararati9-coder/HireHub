@@ -1,0 +1,47 @@
+{% extends "index.html" %}
+{% block title %}Jobs{% endblock %}
+{% block content %}
+<h2 class="mb-3">{{ 'My Vacancies' if g.user.role == 'employer' else 'Search Jobs' }}</h2>
+<form class="card glass p-3 mb-4 fade-up">
+  <div class="row g-2">
+    <div class="col-md-5"><input class="form-control" name="q" value="{{ q }}" placeholder="Title, company or skill"></div>
+    <div class="col-md-3"><input class="form-control" name="location" value="{{ location }}" placeholder="Location"></div>
+    <div class="col-md-2">
+      <select class="form-select" name="type">
+        <option value="">All types</option>
+        {% for t in job_types %}<option {{ 'selected' if t == jtype }}>{{ t }}</option>{% endfor %}
+      </select>
+    </div>
+    <div class="col-md-2"><button class="btn btn-primary w-100"><i class="bi bi-search"></i> Search</button></div>
+  </div>
+</form>
+
+<div class="row g-4">
+  {% for j in jobs %}
+  <div class="col-md-6 col-lg-4">
+    <div class="card glass lift h-100 fade-up" style="animation-delay:{{ loop.index0 * 0.08 }}s">
+      <div class="card-body d-flex flex-column">
+        <div class="d-flex justify-content-between align-items-start">
+          <h5>{{ j.title }}</h5><span class="badge s-{{ j.status }}">{{ j.status }}</span>
+        </div>
+        <div class="text-primary fw-semibold">{{ j.company }}</div>
+        <div class="small text-secondary my-2">
+          <i class="bi bi-geo-alt"></i> {{ j.location }} · {{ j.type }}<br>{{ j.salary }}
+        </div>
+        <p class="small">{{ j.skills }}</p>
+        <div class="mt-auto d-flex justify-content-between align-items-center">
+          <a class="btn btn-outline-primary btn-sm" href="{{ url_for('view', job_id=j.id) }}">View Details</a>
+          {% if g.user.role == 'employer' %}
+            <span class="small">{{ j.total }} applicant(s)</span>
+          {% elif j.my_status %}
+            <span class="badge s-{{ j.my_status }}">{{ j.my_status }}</span>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+  {% else %}
+  <div class="col-12"><div class="alert alert-info">No jobs found.</div></div>
+  {% endfor %}
+</div>
+{% endblock %}
